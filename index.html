@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Main Threads – shop dashboard</title>
+<link rel="icon" href="static/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <a class="brand" href="./" aria-label="Main Threads dashboard home">
+      <img src="static/logo.svg" alt="" width="44" height="44">
+      <span><span class="brand-name">Main Threads</span><span class="brand-sub">Shop dashboard for Max</span></span>
+    </a>
+    <div class="press" role="status" aria-live="polite">
+      <div id="month-dots" class="month-dots" aria-hidden="true"></div>
+      <p id="data-pill" class="press-text">Loading…</p>
+    </div>
+  </div>
+</header>
+
+<nav class="controls" aria-label="Month, refresh and views">
+  <div class="wrap controls-row">
+    <div class="month-picker">
+      <button id="prev-month" class="icon-btn" type="button" aria-label="Previous month">‹</button>
+      <label for="month" class="sr">Reporting month</label>
+      <select id="month"></select>
+      <button id="next-month" class="icon-btn" type="button" aria-label="Next month">›</button>
+    </div>
+    <button id="refresh" class="btn primary" type="button"><span aria-hidden="true">⟳</span> Refresh data</button>
+    <p id="status-text" class="status-text" aria-live="polite"></p>
+    <button id="export" class="btn ghost" type="button">Export this view (CSV)</button>
+  </div>
+  <div class="wrap">
+    <div class="tabbar">
+      <div class="tabs" role="tablist" aria-label="Dashboard views" id="tabs"></div>
+      <button class="tab add" type="button" id="add-tab">+ New tab</button>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div id="banners"></div>
+  <section id="view" role="tabpanel" tabindex="-1"></section>
+</main>
+
+<footer class="wrap foot">
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  <p>Figures come from the released monthly accounting closes and the KPI engine; this page only displays them. Targets are Max's plans, not historical facts.</p>
+</footer>
+
+<dialog id="new-tab-dialog" aria-labelledby="nt-title">
+  <form method="dialog" id="new-tab-form">
+    <h2 id="nt-title">Create a new tab</h2>
+    <label for="nt-name">Tab name</label>
+    <input id="nt-name" maxlength="40" placeholder="For example: Cash watch">
+    <p class="hint">Pick the KPIs for this tab. You can add targets and change the selection afterwards.</p>
+    <input id="nt-filter" type="search" placeholder="Filter KPIs by name" aria-label="Filter KPIs by name">
+    <div id="nt-list" class="check-grid"></div>
+    <p id="nt-error" class="form-error" role="alert"></p>
+    <div class="dialog-actions">
+      <button value="cancel" class="btn ghost" type="submit" formnovalidate>Cancel</button>
+      <button value="create" class="btn primary" type="submit">Create tab</button>
+    </div>
+  </form>
+</dialog>
+<script src="static/static_mode.js"></script>
+<script src="static/charts.js"></script>
+<script src="static/app.js"></script>
+</body>
+</html>

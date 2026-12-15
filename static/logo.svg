@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#1B2140"/>
+  <g style="mix-blend-mode:multiply">
+    <path d="M17 20l8-5c2 3 4.5 4.5 7 4.5S37 18 39 15l8 5 6 9-6 4-3-3v23H20V30l-3 3-6-4z" fill="#00A3E0" transform="translate(-1.5 -1)"/>
+    <path d="M17 20l8-5c2 3 4.5 4.5 7 4.5S37 18 39 15l8 5 6 9-6 4-3-3v23H20V30l-3 3-6-4z" fill="#E8247F" transform="translate(1.5 0.5)" opacity=".85"/>
+  </g>
+  <path d="M17 20l8-5c2 3 4.5 4.5 7 4.5S37 18 39 15l8 5 6 9-6 4-3-3v23H20V30l-3 3-6-4z" fill="none" stroke="#FFC629" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="32" y="46" text-anchor="middle" font-family="Bahnschrift, Arial Narrow, sans-serif" font-weight="700" font-size="13" fill="#fff">MT</text>
+</svg>
