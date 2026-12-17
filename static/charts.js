@@ -80,7 +80,8 @@ const MT = (() => {
   }
 
   /* ---------- year chart: revenue & advertising bars, CM2 line ---------- */
-  function yearChart(rows, sel) {
+  function yearChart(rows, sel, o = {}) {
+    const lab = o.label || shortMonth, nm = o.name || monthName, hit = o.hit || "month";
     const W = 660, H = 270, L = 56, R = 12, T = 14, B = 34;
     const vals = rows.flatMap(r => [r.revenue, r.ads, r.cm2]).filter(v => v !== null);
     let hi = Math.max(0, ...vals), lo = Math.min(0, ...vals);
@@ -94,14 +95,15 @@ const MT = (() => {
       if (r.p === sel) g += `<rect x="${xc(i) - band / 2 + 2}" y="${T - 6}" width="${band - 4}" height="${H - T - B + 10}" rx="6" fill="#FFF1C2"/>`;
       if (r.revenue !== null) bars += `<rect x="${xc(i) - bw - 1}" y="${y(Math.max(r.revenue, 0))}" width="${bw}" height="${Math.abs(y(r.revenue) - y(0))}" rx="2" fill="${C.cyan}"/>`;
       if (r.ads !== null) bars += `<rect x="${xc(i) + 1}" y="${y(Math.max(r.ads, 0))}" width="${bw}" height="${Math.abs(y(r.ads) - y(0))}" rx="2" fill="${C.magenta}"/>`;
-      labels += `<text x="${xc(i)}" y="${H - 14}" font-size="11" text-anchor="middle" fill="${r.p === sel ? C.ink : C.ink3}" font-weight="${r.p === sel ? 700 : 400}">${shortMonth(r.p)}</text>`;
-      if (r.p.endsWith("-01") || i === 0) labels += `<text x="${xc(i)}" y="${H - 1}" font-size="10" text-anchor="middle" fill="${C.ink3}">${r.p.slice(0, 4)}</text>`;
-      hits += `<rect class="month-hit" data-month="${r.p}" x="${xc(i) - band / 2}" y="${T}" width="${band}" height="${H - T - B}" fill="transparent"><title>Show ${monthName(r.p)}</title></rect>`;
+      labels += `<text x="${xc(i)}" y="${H - 14}" font-size="11" text-anchor="middle" fill="${r.p === sel ? C.ink : C.ink3}" font-weight="${r.p === sel ? 700 : 400}">${lab(r.p)}</text>`;
+      if (o.sub) labels += `<text x="${xc(i)}" y="${H - 1}" font-size="10" text-anchor="middle" fill="${C.ink3}">${o.sub(r.p)}</text>`;
+      else if (r.p.endsWith("-01") || i === 0) labels += `<text x="${xc(i)}" y="${H - 1}" font-size="10" text-anchor="middle" fill="${C.ink3}">${r.p.slice(0, 4)}</text>`;
+      hits += `<rect class="${hit}-hit" data-${hit}="${r.p}" x="${xc(i) - band / 2}" y="${T}" width="${band}" height="${H - T - B}" fill="transparent"><title>Show ${nm(r.p)}</title></rect>`;
     });
     let pen = false;
     rows.forEach((r, i) => { if (r.cm2 === null) { pen = false; return; } line += (pen ? "L" : "M") + xc(i) + " " + y(r.cm2); pen = true;
       dots += `<circle cx="${xc(i)}" cy="${y(r.cm2)}" r="${r.p === sel ? 5 : 3.5}" fill="${r.cm2 < 0 ? C.magenta : "#fff"}" stroke="${C.ink}" stroke-width="2"/>`; });
-    const label = "Net revenue, advertising expense and contribution after advertising by month: " + rows.map(r => `${monthName(r.p)}: revenue ${fmt(r.revenue, "EUR")}, advertising ${fmt(r.ads, "EUR")}, CM2 ${fmt(r.cm2, "EUR")}`).join("; ");
+    const label = `Net revenue, advertising expense and contribution after advertising by ${hit}: ` + rows.map(r => `${nm(r.p)}: revenue ${fmt(r.revenue, "EUR")}, advertising ${fmt(r.ads, "EUR")}, CM2 ${fmt(r.cm2, "EUR")}`).join("; ");
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${g}${bars}<path d="${line}" fill="none" stroke="${C.ink}" stroke-width="2.4"/>${dots}${labels}${hits}</svg>`;
   }
 

@@ -2,7 +2,7 @@
 
 Read-only copy of the Part C dashboard for the MADS 2026 final assignment, published so the team can review it in a browser.
 
-- Figures: the 12 validated months (Oct 2026 – Sep 2027) from the last refresh of the KPI engine (part B) over the released accounting closes (part A).
+- Figures: the 12 validated months (Oct 2026 – Sep 2027) and the 4 calendar quarters (Q4 2026 – Q3 2027) from the last refresh of the KPI engine (part B) over the released accounting closes (part A). Use the **Month / Quarter** switch at the top.
 - Read-only: **Refresh data** is switched off here, because the KPI engine runs only in the local dashboard (`start.bat`).
 - Tabs and targets you create are saved in your own browser only; other reviewers won't see them.
 - **Export this view (CSV)** works as in the local version.

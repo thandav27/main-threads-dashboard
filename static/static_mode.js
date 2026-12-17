@@ -50,19 +50,21 @@
   };
 
   /* CSV export, same columns as the local server */
-  window.MT_exportCSV = async function (period, viewId) {
+  window.MT_exportCSV = async function (period, viewId, mode) {
     const st = await baseState(), res = st.results, cat = Object.fromEntries((st.catalogue || []).map(c => [c.id, c]));
+    const quarter = mode === "quarter", source = (quarter ? res.quarters : res.months) || {};
     let ids = Object.keys(cat), targets = {};
     const v = (await allViews()).find(x => x.id === viewId);
     if (v) { ids = v.kpis; targets = v.targets || {}; }
-    const periods = Object.keys(res.months || {}).sort().filter(p => p <= period).slice(-6);
+    const periods = Object.keys(source).sort().filter(p => p <= period).slice(quarter ? -4 : -6);
     const q = x => { const s = x == null ? "" : String(x); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
-    const rows = [["kpi_id", "kpi", "group", "unit", "period", "status", "value", "reason", "target", "month_status"]];
+    const rows = [["kpi_id", "kpi", "group", "unit", "period", "status", "value", "reason", "target", "period_status"].concat(quarter ? ["months", "quarter_method"] : [])];
     for (const id of ids) {
       if (!cat[id]) continue;
       for (const p of periods) {
-        const mo = res.months[p], k = (mo.kpis || {})[id] || {};
-        rows.push([id, cat[id].name, cat[id].group, cat[id].unit, p, k.status || "missing", k.value, k.reason || "", (targets[id] || {}).value ?? "", mo.status]);
+        const mo = source[p], k = (mo.kpis || {})[id] || {}, t = targets[quarter ? `${id}|quarter` : id] || {};
+        rows.push([id, cat[id].name, cat[id].group, cat[id].unit, p, k.status || "missing", k.value, k.reason || "", t.value ?? "", mo.status]
+          .concat(quarter ? [(mo.months || []).join(";"), k.method || ""] : []));
       }
     }
     const blob = new Blob([rows.map(r => r.map(q).join(",")).join("\r\n")], { type: "text/csv" });

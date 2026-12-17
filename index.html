@@ -22,11 +22,15 @@
   </div>
 </header>
 
-<nav class="controls" aria-label="Month, refresh and views">
+<nav class="controls" aria-label="Period, refresh and views">
   <div class="wrap controls-row">
+    <div class="mode-switch" role="group" aria-label="View figures by">
+      <button type="button" data-mode="month" aria-pressed="true">Month</button>
+      <button type="button" data-mode="quarter" aria-pressed="false">Quarter</button>
+    </div>
     <div class="month-picker">
       <button id="prev-month" class="icon-btn" type="button" aria-label="Previous month">‹</button>
-      <label for="month" class="sr">Reporting month</label>
+      <label for="month" class="sr" id="period-label">Reporting month</label>
       <select id="month"></select>
       <button id="next-month" class="icon-btn" type="button" aria-label="Next month">›</button>
     </div>
