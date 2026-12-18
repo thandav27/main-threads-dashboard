@@ -184,7 +184,11 @@ details.manage > summary { cursor: pointer; padding: 14px 0; font-family: var(--
 .check-grid .cg { grid-column: 1 / -1; margin: 10px 0 2px; font-weight: 700; font-size: .84rem; color: var(--ink-2); }
 .check-grid label { display: flex; gap: 8px; align-items: center; padding: 3px 0; font-size: .92rem; }
 .check-grid input { width: 17px; height: 17px; min-height: 0; accent-color: var(--ink); }
-table.targets { width: 100%; border-collapse: collapse; font-size: .92rem; }
+table.targets { width: 100%; min-width: 900px; border-collapse: collapse; font-size: .92rem; table-layout: fixed; }
+/* the guardrail is a sentence, so give it the widest column; numbers and names need less room */
+table.targets th:nth-child(1) { width: 17%; } table.targets th:nth-child(2) { width: 9%; }
+table.targets th:nth-child(3) { width: 9%; } table.targets th:nth-child(4) { width: 13%; }
+table.targets th:nth-child(5) { width: 10%; } table.targets th:nth-child(6) { width: 42%; }
 table.targets th { text-align: left; color: var(--ink-2); padding: 6px 8px; border-bottom: 1px solid var(--rule); }
 table.targets td { padding: 5px 8px; border-bottom: 1px solid #EFF1F6; }
 table.targets input { width: 100%; min-height: 34px; padding: 5px 8px; }
