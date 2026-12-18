@@ -501,6 +501,8 @@ function renderProductsQ(el) {
 }
 
 /* ---------- data & validation ---------- */
+/* reconciliation checks compare euros, except the order-count check, which compares counts */
+const recFmt = (x, v) => /ORDERS/.test(x.check) ? fmt(v, "count") : fmt(v, "EUR", { precise: true });
 const RL = { NET_REVENUE_JOURNAL_vs_IS: "Net revenue: journal = Income Statement", NET_PROFIT_JOURNAL_vs_IS: "Net profit: journal = Income Statement",
   OPERATING_CF_BRIDGE_vs_DIRECT: "Operating cash flow: cash bridge = direct cash-flow statement", CASH_TB_vs_BS: "Bank cash: trial balance = balance sheet",
   PAID_SPEND_vs_6120: "Paid campaign spend (ad_daily) = advertising expense 6120",
@@ -512,7 +514,7 @@ function renderData(el) {
   const issues = (r.issues || []).filter(i => (!df.level || i.level === df.level) && (!df.period || i.period === df.period));
   const iss = issues.map(i => `<tr><td class="lvl-${i.level}">${i.level === "ERROR" ? "Error" : i.level === "WARNING" ? "Warning" : "Note"}</td><td>${esc(monthName(i.period) || "–")}</td>
     <td>${esc(i.file)}${i.sheet ? `<br><span class="hint">sheet ${esc(i.sheet)}</span>` : ""}</td><td>${i.row ?? "–"}</td><td>${esc(i.key || "–")}</td><td>${esc(i.field || "–")}</td><td>${esc(i.message)}</td><td>${esc(i.action)}</td></tr>`).join("");
-  const rec = (r.months?.[S.month]?.reconciliation || []).map(x => `<tr><th scope="row">${esc(RL[x.check] || x.check.replace(/_/g, " "))}</th><td class="r">${fmt(x.engine, "EUR", { precise: true })}</td><td class="r">${fmt(x.accounting, "EUR", { precise: true })}</td><td>${esc(x.source || "")}</td><td><span class="status ${x.passed ? "ok" : "na"}">${x.passed ? "Agrees" : "Differs"}</span></td></tr>`).join("");
+  const rec = (r.months?.[S.month]?.reconciliation || []).map(x => `<tr><th scope="row">${esc(RL[x.check] || x.check.replace(/_/g, " "))}</th><td class="r">${recFmt(x, x.engine)}</td><td class="r">${recFmt(x, x.accounting)}</td><td>${esc(x.source || "")}</td><td><span class="status ${x.passed ? "ok" : "na"}">${x.passed ? "Agrees" : "Differs"}</span></td></tr>`).join("");
   const qd = QS()[S.quarter] || QS()[quarterOfMonth(S.month)], qdn = S.quarter && QS()[S.quarter] ? S.quarter : quarterOfMonth(S.month);
   const qchk = (qd?.checks || []).map(x => `<tr><th scope="row">${esc(S.byId[x.kpi_id]?.name || x.kpi_id)}</th><td>${esc(x.rule)}</td><td class="r">${fmt(x.quarter, S.byId[x.kpi_id]?.unit || "EUR")}</td><td class="r">${fmt(x.months, S.byId[x.kpi_id]?.unit || "EUR")}</td><td><span class="status ${x.passed ? "ok" : "na"}">${x.passed ? "Agrees" : "Differs"}</span></td></tr>`).join("");
   const qstrip = Object.keys(QS()).sort().map(x => { const qq = QS()[x], lab = { published: "✓ published", retained: "↺ previous result", blocked: "! not published" }[qq.status];
