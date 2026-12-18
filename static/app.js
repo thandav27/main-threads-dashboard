@@ -546,7 +546,7 @@ function renderData(el) {
   <section class="panel" aria-labelledby="src-h"><h2 id="src-h">Sources and refresh history</h2>
     <p>Released accounting runs (whole folders, unchanged): <code>${esc(S.folders.accounting_outputs || "")}</code></p>
     <p>Additional data, one <code>Management_YYYY-MM.xlsx</code> per month: <code>${esc(S.folders.additional_data || "")}</code></p>
-    <p class="hint">Calculated by ${esc(r.engine || "the KPI engine")}.</p>
+    <p class="hint">Calculated by the KPI engine.</p>
     <div class="table-wrap"><table class="grid"><thead><tr><th scope="col">Month</th><th scope="col">Accounting run</th><th scope="col">Additional data</th><th scope="col">Figures accepted</th><th scope="col">Last checked</th></tr></thead><tbody>${months}</tbody></table></div>
     <h3 style="margin-top:16px">Recent refreshes</h3>
     <div class="table-wrap"><table class="grid"><thead><tr><th scope="col">Time</th><th class="r" scope="col">Published</th><th class="r" scope="col">Errors</th><th class="r" scope="col">Warnings</th></tr></thead><tbody>${S.log.slice().reverse().map(l => `<tr><td>${new Date(l.refreshed_at).toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "medium" })}</td><td class="r">${l.summary.published}</td><td class="r">${l.summary.errors}</td><td class="r">${l.summary.warnings}</td></tr>`).join("")}</tbody></table></div></section>`;
